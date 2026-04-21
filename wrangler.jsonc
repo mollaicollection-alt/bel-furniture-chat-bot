@@ -1,10 +1,19 @@
 /**
- * For more details on how to configure Wrangler, refer to:
- * https://developers.cloudflare.com/workers/wrangler/configuration/
+ * Wrangler configuration for the Shopify Shipping Rules app.
+ *
+ * Secrets (set via `wrangler secret put <NAME>`):
+ *   SHOPIFY_API_KEY     Shopify app API key (client_id)
+ *   SHOPIFY_API_SECRET  Shopify app API secret (client_secret)
+ *   SHOPIFY_SCOPES      comma-separated scopes, e.g. "read_products,write_shipping"
+ *   APP_URL             public URL of this worker, e.g. https://my-app.workers.dev
+ *   ADMIN_TOKEN         shared bearer token used by the admin UI
+ *
+ * KV (create via `wrangler kv namespace create SHIPPING_RULES`):
+ *   Bind as RULES with the returned id below.
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "bel-furniture-chat-bot",
+	"name": "shopify-shipping-rules",
 	"main": "src/index.ts",
 	"compatibility_date": "2025-10-08",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -12,11 +21,14 @@
 		"binding": "ASSETS",
 		"directory": "./public"
 	},
+	"kv_namespaces": [
+		{
+			"binding": "RULES",
+			"id": "REPLACE_WITH_KV_NAMESPACE_ID"
+		}
+	],
 	"observability": {
 		"enabled": true
-	},
-	"ai": {
-		"binding": "AI"
 	},
 	"upload_source_maps": true
 }

@@ -1,19 +1,11 @@
 {
-	"name": "bel-furniture-chat-bot",
-	"description": "A simple chat application powered by Cloudflare Workers AI",
+	"name": "shopify-shipping-rules",
+	"description": "Shopify app that applies shipping rules with nested conditions on product price, tag, vendor, and zip code",
 	"cloudflare": {
-		"label": "LLM Chat App",
-		"products": [
-			"Workers",
-			"Workers AI",
-			"AI Gateway"
-		],
-		"categories": [
-			"ai"
-		],
-		"docs_url": "https://developers.cloudflare.com/workers-ai/",
-		"preview_icon_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/a974bd55-20c6-4656-fa29-1551d43ddc00/public",
-		"preview_image_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/65dd8441-89d3-491d-c5a1-0a000d070700/preview",
+		"label": "Shopify Shipping Rules",
+		"products": ["Workers", "KV"],
+		"categories": ["ecommerce"],
+		"docs_url": "https://shopify.dev/docs/api/admin-rest/2024-10/resources/carrierservice",
 		"publish": true
 	},
 	"devDependencies": {

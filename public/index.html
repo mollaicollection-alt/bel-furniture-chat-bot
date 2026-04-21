@@ -3,181 +3,314 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>LLM Chat App</title>
+		<title>Shopify Shipping Rules</title>
 		<style>
 			:root {
-				--primary-color: #f6821f;
-				--primary-hover: #e67e22;
-				--light-bg: #f9fafb;
-				--border-color: #e5e7eb;
-				--text-color: #1f2937;
-				--text-light: #6b7280;
-				--user-msg-bg: #fff2e6;
-				--assistant-msg-bg: #f3f4f6;
+				--primary: #008060;
+				--primary-hover: #006e52;
+				--bg: #f6f6f7;
+				--panel: #ffffff;
+				--border: #e1e3e5;
+				--text: #202223;
+				--muted: #6d7175;
+				--danger: #d72c0d;
+				--warn: #ffc453;
+				--group-and: #eaf6ef;
+				--group-or: #fff5eb;
 			}
-
 			* {
 				box-sizing: border-box;
-				margin: 0;
-				padding: 0;
 			}
-
 			body {
-				font-family:
-					-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
-					Cantarell, sans-serif;
-				line-height: 1.6;
-				color: var(--text-color);
-				max-width: 800px;
-				margin: 0 auto;
-				padding: 1rem;
-			}
-
-			header {
-				text-align: center;
-				margin-bottom: 2rem;
-				padding: 1rem 0;
-				border-bottom: 1px solid var(--border-color);
-			}
-
-			h1 {
-				font-size: 1.5rem;
-				color: var(--primary-color);
-			}
-
-			.chat-container {
-				display: flex;
-				flex-direction: column;
-				height: calc(100vh - 200px);
-				min-height: 400px;
-				border: 1px solid var(--border-color);
-				border-radius: 8px;
-				overflow: hidden;
-			}
-
-			.chat-messages {
-				flex: 1;
-				overflow-y: auto;
-				padding: 1rem;
-				background-color: var(--light-bg);
-			}
-
-			.message {
-				margin-bottom: 1rem;
-				padding: 0.75rem;
-				border-radius: 8px;
-				max-width: 80%;
-			}
-
-			.message p {
-				white-space: pre-line;
 				margin: 0;
-				overflow-wrap: anywhere;
+				font-family:
+					-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu,
+					sans-serif;
+				background: var(--bg);
+				color: var(--text);
 			}
-
-			.user-message {
-				background-color: var(--user-msg-bg);
-				align-self: flex-end;
-				margin-left: auto;
-			}
-
-			.assistant-message {
-				background-color: var(--assistant-msg-bg);
-				align-self: flex-start;
-			}
-
-			.message-input {
+			header {
+				background: var(--panel);
+				border-bottom: 1px solid var(--border);
+				padding: 0.75rem 1.25rem;
 				display: flex;
-				padding: 0.75rem;
-				border-top: 1px solid var(--border-color);
-				background-color: white;
+				align-items: center;
+				gap: 1rem;
 			}
-
-			#user-input {
+			header h1 {
+				font-size: 1.1rem;
+				color: var(--primary);
+				margin: 0;
 				flex: 1;
-				padding: 0.75rem;
-				border: 1px solid var(--border-color);
-				border-radius: 4px;
-				font-family: inherit;
-				resize: none;
-				min-height: 44px;
 			}
-
-			#send-button {
-				margin-left: 0.5rem;
+			main {
+				max-width: 960px;
+				margin: 1.5rem auto;
 				padding: 0 1rem;
-				background-color: var(--primary-color);
-				color: white;
-				border: none;
-				border-radius: 4px;
-				cursor: pointer;
-				transition: background-color 0.2s;
 			}
-
-			#send-button:hover {
-				background-color: var(--primary-hover);
-			}
-
-			#send-button:disabled {
-				background-color: var(--text-light);
-				cursor: not-allowed;
-			}
-
-			.typing-indicator {
-				display: none;
-				font-style: italic;
-				color: var(--text-light);
+			.card {
+				background: var(--panel);
+				border: 1px solid var(--border);
+				border-radius: 8px;
 				padding: 1rem;
+				margin-bottom: 1rem;
 			}
-
-			.typing-indicator.visible {
-				display: block;
+			.row {
+				display: flex;
+				gap: 0.5rem;
+				align-items: center;
+				flex-wrap: wrap;
 			}
-
-			footer {
-				margin-top: 1rem;
-				text-align: center;
+			label {
 				font-size: 0.85rem;
-				color: var(--text-light);
+				color: var(--muted);
+				display: block;
+				margin-bottom: 0.25rem;
+			}
+			input[type="text"],
+			input[type="number"],
+			input[type="password"],
+			select,
+			textarea {
+				padding: 0.5rem 0.6rem;
+				border: 1px solid var(--border);
+				border-radius: 6px;
+				font: inherit;
+				background: #fff;
+			}
+			input[type="text"],
+			input[type="number"],
+			input[type="password"] {
+				min-width: 12rem;
+			}
+			button {
+				padding: 0.5rem 0.9rem;
+				border-radius: 6px;
+				border: 1px solid var(--border);
+				background: #fff;
+				cursor: pointer;
+				font: inherit;
+			}
+			button.primary {
+				background: var(--primary);
+				color: #fff;
+				border-color: var(--primary);
+			}
+			button.primary:hover {
+				background: var(--primary-hover);
+			}
+			button.danger {
+				color: var(--danger);
+				border-color: var(--danger);
+			}
+			button.ghost {
+				background: transparent;
+				border: 1px dashed var(--border);
+				color: var(--muted);
+			}
+			.rules-list li {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				padding: 0.5rem;
+				border-bottom: 1px solid var(--border);
+			}
+			.rules-list li:last-child {
+				border-bottom: 0;
+			}
+			.badge {
+				padding: 0.1rem 0.5rem;
+				border-radius: 999px;
+				font-size: 0.75rem;
+				background: var(--border);
+				color: var(--text);
+			}
+			.badge.on {
+				background: var(--group-and);
+				color: var(--primary-hover);
+			}
+			.badge.off {
+				background: #fde8e8;
+				color: var(--danger);
+			}
+
+			.group {
+				border: 1px solid var(--border);
+				border-left: 4px solid var(--primary);
+				border-radius: 6px;
+				padding: 0.5rem 0.75rem;
+				margin: 0.5rem 0;
+			}
+			.group.and {
+				background: var(--group-and);
+			}
+			.group.or {
+				background: var(--group-or);
+			}
+			.group > .group-header {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				margin-bottom: 0.5rem;
+			}
+			.leaf {
+				background: #fff;
+				border: 1px solid var(--border);
+				border-radius: 6px;
+				padding: 0.5rem;
+				margin: 0.5rem 0;
+				display: flex;
+				gap: 0.4rem;
+				flex-wrap: wrap;
+				align-items: center;
+			}
+			.hint {
+				font-size: 0.8rem;
+				color: var(--muted);
+			}
+			.toolbar {
+				display: flex;
+				gap: 0.5rem;
+				align-items: center;
+				justify-content: space-between;
+				margin-bottom: 1rem;
+			}
+			details > summary {
+				cursor: pointer;
+				color: var(--muted);
+			}
+			pre {
+				background: #f1f2f3;
+				padding: 0.75rem;
+				border-radius: 6px;
+				overflow: auto;
+				font-size: 0.85rem;
+			}
+			ul {
+				list-style: none;
+				padding-left: 0;
+				margin: 0;
+			}
+			#toast {
+				position: fixed;
+				bottom: 1rem;
+				right: 1rem;
+				background: #202223;
+				color: #fff;
+				padding: 0.6rem 1rem;
+				border-radius: 6px;
+				opacity: 0;
+				transition: opacity 0.2s;
+				pointer-events: none;
+			}
+			#toast.show {
+				opacity: 1;
 			}
 		</style>
 	</head>
 	<body>
 		<header>
-			<h1>Cloudflare AI Chat</h1>
-			<p>Powered by Cloudflare Workers AI</p>
+			<h1>Shopify Shipping Rules</h1>
+			<div class="row">
+				<input id="shop-input" type="text" placeholder="your-store.myshopify.com" />
+				<input id="token-input" type="password" placeholder="admin token" />
+				<button id="connect-btn">Connect</button>
+				<a id="install-link" href="#" style="display:none">Install app</a>
+			</div>
 		</header>
 
-		<div class="chat-container">
-			<div id="chat-messages" class="chat-messages">
-				<div class="message assistant-message">
-					<p>
-						Hello! I'm an LLM chat app powered by Cloudflare Workers AI. How can
-						I help you today?
-					</p>
+		<main>
+			<div class="toolbar">
+				<div>
+					<strong id="shop-label">No shop connected</strong>
+					<span class="hint" id="rule-count"></span>
+				</div>
+				<div class="row">
+					<button id="new-rule-btn" class="primary">New rule</button>
+					<button id="reload-btn">Reload</button>
 				</div>
 			</div>
 
-			<div class="typing-indicator" id="typing-indicator">
-				AI is thinking...
+			<div id="rules-card" class="card">
+				<ul id="rules-list" class="rules-list"></ul>
+				<p id="empty-state" class="hint" style="display:none">
+					No rules yet. Click "New rule" to create one.
+				</p>
 			</div>
 
-			<div class="message-input">
-				<textarea
-					id="user-input"
-					placeholder="Type your message here..."
-					rows="1"
-					autofocus
-				></textarea>
-				<button id="send-button">Send</button>
+			<div id="editor-card" class="card" style="display:none">
+				<h2 id="editor-title">Edit rule</h2>
+
+				<div class="row" style="margin-bottom:0.75rem">
+					<div style="flex:1">
+						<label>Name</label>
+						<input id="rule-name" type="text" style="width:100%" />
+					</div>
+					<div>
+						<label>Priority</label>
+						<input id="rule-priority" type="number" value="100" style="width:6rem" />
+					</div>
+					<div>
+						<label>Enabled</label>
+						<select id="rule-enabled">
+							<option value="true">Yes</option>
+							<option value="false">No</option>
+						</select>
+					</div>
+				</div>
+
+				<h3>Conditions</h3>
+				<p class="hint">
+					Build nested AND/OR groups of predicates. Product price,
+					tag, vendor, and destination zip code are supported.
+				</p>
+				<div id="condition-root"></div>
+
+				<h3 style="margin-top:1rem">Action</h3>
+				<div class="row">
+					<div>
+						<label>Type</label>
+						<select id="action-type">
+							<option value="add_rate">Add shipping rate</option>
+							<option value="block">Block (no rates)</option>
+						</select>
+					</div>
+					<div>
+						<label>Service name</label>
+						<input id="action-name" type="text" placeholder="e.g. Standard" />
+					</div>
+					<div>
+						<label>Price (cents)</label>
+						<input id="action-price" type="number" placeholder="995" />
+					</div>
+					<div>
+						<label>Currency</label>
+						<input id="action-currency" type="text" placeholder="USD" style="width:6rem" />
+					</div>
+					<div>
+						<label>Min days</label>
+						<input id="action-min" type="number" style="width:6rem" />
+					</div>
+					<div>
+						<label>Max days</label>
+						<input id="action-max" type="number" style="width:6rem" />
+					</div>
+				</div>
+
+				<div class="row" style="margin-top:1rem">
+					<button id="save-btn" class="primary">Save</button>
+					<button id="cancel-btn">Cancel</button>
+					<button id="delete-btn" class="danger">Delete</button>
+				</div>
+
+				<details style="margin-top:1rem">
+					<summary>Preview JSON</summary>
+					<pre id="preview-json"></pre>
+				</details>
 			</div>
-		</div>
+		</main>
 
-		<footer>
-			<p>Cloudflare Workers AI Chat Template &copy; 2025</p>
-		</footer>
-
-		<!-- Chat app script -->
-		<script src="chat.js"></script>
+		<div id="toast"></div>
+		<script src="app.js"></script>
 	</body>
 </html>
